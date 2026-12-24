@@ -44,3 +44,19 @@ Rule: an action another agent can start immediately.
 - **Good:** "Read HANDOFF.md, verify the repo state against it, and continue from Next step 1."
 
 Rule: copy-pasteable into a brand-new session.
+
+## Project scope
+
+- **Bad (from a real run):** With no `HANDOFF.md` in the project root, the agent ran `find /tmp/opencode` and read handoffs from two sibling projects before reporting that none existed.
+- **Good:** Look in the project root only. Report "no `HANDOFF.md` at the project root; tree is clean at `b677c32`" and ask how to proceed.
+
+Rule: never read a handoff (or anything else) from another project to fill the gap.
+
+## Constraints
+
+- **Bad (from a real run):** "Do not commit, do not bump the version, and do not tag in this session."
+  That is a recap of the *previous* session's instructions; the next session does not need it and may be blocked by it.
+- **Good:** "Do not push or publish; keep commits and tags local unless the user asks."
+- **Good (from a real run):** "Leave `HANDOFF.md` unstaged unless the user asks to commit it."
+
+Rule: constraints are rules for the next session, not a transcript of the last one.
