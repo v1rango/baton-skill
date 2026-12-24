@@ -17,7 +17,7 @@ Goal: a portable, auditable handoff skill for coding agents — then, only if us
 - [x] Start a brand-new OpenCode session in the same repo, resume from handoff (different model)
 - [x] Fix every failure mode observed — see [docs/test-log.md](docs/test-log.md)
 - [x] Acceptance: the new session continues from the handoff and finishes the release steps without asking what happened; file 44 lines; all 10 sections pass the validator
-- [ ] Trigger re-test: does "continue where we left off" load the skill with the stronger description?
+- [x] Trigger re-test: "Continue where we left off." loaded the skill and completed the release from the handoff
 
 ## Phase 2 — Cross-tool & edge cases (Day 3)
 

@@ -30,3 +30,12 @@ Real end-to-end runs of Baton, including what broke.
 2. **"Constraints" contained a recap of the previous session's instructions** ("do not commit in the prior session"). Fix: quality-bar rule that Constraints are forward-looking rules for the next session; Goal is about the task, not the handoff.
 3. **Commit policy for `HANDOFF.md` was ambiguous** ("including HANDOFF.md if desired per repo convention"). Fix: skill now says to leave `HANDOFF.md` unstaged and not commit it unless the user asks.
 4. Model chose `items[0]?.currency ?? invoice.currency` (optional chaining) instead of removing the legacy line. Valid fix; not a skill defect. Noted for the record.
+
+### Run 2 — trigger re-test with the revised skill
+
+- Setup: fresh copy of the same repo at the session-1 state, revised skill installed, handoff top note updated.
+- Prompt: just "Continue where we left off." (no mention of `HANDOFF.md` or the skill).
+- **Skill loaded:** yes (`Skill "baton"`), then read `references/TEMPLATE.md` and `scripts/validate.sh`.
+- **Behavior:** listed files, found `HANDOFF.md`, verified tests/build/CLI, bumped to `0.3.1`, updated changelog, committed `fix: handle empty invoices in CSV export` and annotated tag `v0.3.1`. Left `HANDOFF.md` untracked.
+- **Post-milestone update:** rewrote `HANDOFF.md` to reflect the completed release (Status: Done, remaining optional follow-ups, publish unknown), validator PASS, left unstaged.
+- Result: the stronger description + template note fixed the skill-loading gap on resume. No new defects found; minor optional follow-up noted by the agent (README/ISSUE still mention the open bug).
