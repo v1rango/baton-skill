@@ -1,0 +1,55 @@
+# Baton roadmap
+
+Working name: **Baton** (repo `baton-skill`, skill name `baton`).
+Goal: a portable, auditable handoff skill for coding agents — then, only if useful, a small CLI/MCP companion.
+
+## Phase 0 — Scaffold ✅ (today)
+
+- [x] Prerequisites checked (Node 26, pnpm 12, git 2.56, gh 2.107 logged in, OpenCode 2.2.7, Docker 29)
+- [x] Project folder + git init
+- [x] `SKILL.md` v0.1 draft, template, examples, validator, demo, README skeleton, ROADMAP
+- [x] Name collisions checked: `baton-skill` free on npm at check time; only tiny GitHub repos with that name
+
+## Phase 1 — Real OpenCode test (Day 1–2)
+
+- [ ] Install into a scratch repo at `.opencode/skills/baton`
+- [ ] Run a real mid-task session, ask for a handoff, inspect `HANDOFF.md`
+- [ ] Start a brand-new OpenCode session in the same repo, resume from handoff
+- [ ] Fix every failure mode observed (vague next steps, invented "verified", missed section, wrong root)
+- [ ] Acceptance: the new session continues from Next step 1 without asking what happened; file ≤ 120 lines; all 10 sections pass the validator
+
+## Phase 2 — Cross-tool & edge cases (Day 3)
+
+- [ ] Test in a second tool if available (Claude Code / Codex are not installed yet — optional; at minimum test another OpenCode session and a different model/provider)
+- [ ] Edge cases: missing HANDOFF.md, stale handoff (files changed), multiple handoffs, update after milestone, secret redaction
+- [ ] Add `bad handoff` counter-example in docs from a real failure
+- [ ] Confirm SKILL.md description triggers correctly for "handoff", "baton", "resume", "continue in another tool"
+
+## Phase 3 — Release v0.1.0 (Day 4)
+
+- [ ] `git commit`, create GitHub repo `baton-skill` via `gh`, push
+- [ ] 30–45s demo GIF at top of README (OpenCode → handoff → new session resume)
+- [ ] README "tested with" table with real versions
+- [ ] Tag `v0.1.0` + GitHub Release notes
+- [ ] `good first issue` labels: CLI export, Claude Code test, Codex test, translations, ntfy? (no — keep scope)
+
+## Phase 4 — Launch & feedback (Day 5)
+
+- [ ] LinkedIn post: "Agents don't need shared memory; they need a shift note" + demo
+- [ ] Show HN, X thread, Reddit, Persian dev communities (ویرگول / توییتر فارسی)
+- [ ] Pin repo on GitHub profile; add to profile README
+- [ ] Collect feedback from 5–10 users; log requests
+- [ ] Track: number of users who complete one create + resume cycle
+
+## Phase 5 — v0.2 CLI/MCP (only after validation)
+
+- [ ] `baton export` from local session files (OpenCode first, then Claude Code) for closed-session recovery
+- [ ] `baton status`, `baton validate`, `baton list` (multiple handoffs in `.baton/`)
+- [ ] Optional MCP tools: `write_handoff`, `read_handoff`
+- [ ] Only ship what users actually asked for
+
+## Not doing (for now)
+
+- No web app, no server, no accounts, no telemetry
+- No dependency on any model provider
+- No "memory" database — Baton transfers context once; it does not try to remember everything
