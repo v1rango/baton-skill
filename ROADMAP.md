@@ -21,10 +21,11 @@ Goal: a portable, auditable handoff skill for coding agents — then, only if us
 
 ## Phase 2 — Cross-tool & edge cases (Day 3)
 
-- [ ] Test in a second tool if available (Claude Code / Codex are not installed yet — optional; at minimum test another OpenCode session and a different model/provider)
-- [ ] Edge cases: missing HANDOFF.md, stale handoff (files changed), multiple handoffs, update after milestone, secret redaction
-- [ ] Add `bad handoff` counter-example in docs from a real failure
-- [ ] Confirm SKILL.md description triggers correctly for "handoff", "baton", "resume", "continue in another tool"
+- [x] Test in a second tool if available — Claude Code / Codex are not installed, so substituted: fresh OpenCode session on a different model (`big-pickle`) and the `.claude/skills/baton` compatibility path under OpenCode
+- [ ] Real Claude Code / Codex run (blocked: CLIs and API credentials not installed — track as a `good first issue` in Phase 3)
+- [x] Edge cases: missing HANDOFF.md, stale handoff (files changed), multiple handoffs, update after milestone, secret redaction — see [docs/test-log.md](docs/test-log.md)
+- [x] Add `bad handoff` counter-example in docs from a real failure — `references/EXAMPLES.md` (Constraints recap + project-scope leak)
+- [x] Confirm SKILL.md description triggers correctly for "handoff", "baton", "resume", "continue in another tool"
 
 ## Phase 3 — Release v0.1.0 (Day 4)
 

@@ -2,7 +2,7 @@
 
 > A tiny, dependency-free **Agent Skill** that writes and resumes `HANDOFF.md` files so a new session, model, or tool can continue work without starting from zero.
 
-**Status:** `v0.1.0-dev` — tested end-to-end on OpenCode 2.2.7: created in one session (`deepseek-v4.1-flash-free`), resumed in a fresh session on a different model (`big-pickle`). See [docs/test-log.md](docs/test-log.md).
+**Status:** `v0.1.0-dev` — tested end-to-end on OpenCode 2.2.7: create/resume across two models, `.opencode/skills` and `.claude/skills` paths, and edge cases (missing/stale/multiple handoffs, secret redaction, trigger phrases). A real Claude Code or Codex run is still pending. See [docs/test-log.md](docs/test-log.md).
 
 ## The problem
 
