@@ -22,7 +22,7 @@ Goal: a portable, auditable handoff skill for coding agents — then, only if us
 ## Phase 2 — Cross-tool & edge cases (Day 3)
 
 - [x] Test in a second tool if available — Claude Code / Codex are not installed, so substituted: fresh OpenCode session on a different model (`big-pickle`) and the `.claude/skills/baton` compatibility path under OpenCode
-- [ ] Real Claude Code / Codex run (blocked: CLIs and API credentials not installed — track as a `good first issue` in Phase 3)
+- [ ] Real Claude Code / Codex run (blocked: CLIs and API credentials not installed — issues [#1](https://github.com/v1rango/baton-skill/issues/1) and [#2](https://github.com/v1rango/baton-skill/issues/2))
 - [x] Edge cases: missing HANDOFF.md, stale handoff (files changed), multiple handoffs, update after milestone, secret redaction — see [docs/test-log.md](docs/test-log.md)
 - [x] Add `bad handoff` counter-example in docs from a real failure — `references/EXAMPLES.md` (Constraints recap + project-scope leak)
 - [x] Confirm SKILL.md description triggers correctly for "handoff", "baton", "resume", "continue in another tool"
@@ -33,7 +33,7 @@ Goal: a portable, auditable handoff skill for coding agents — then, only if us
 - [x] 30–45s demo GIF at top of README (OpenCode → handoff → new session resume) — `assets/demo.gif` (31s, abridged replay of the real test run)
 - [x] README "tested with" table with real versions
 - [x] Tag `v0.1.0` + GitHub Release notes — https://github.com/v1rango/baton-skill/releases/tag/v0.1.0
-- [x] `good first issue` labels: CLI export, Claude Code test, Codex test, translations (dropped ntfy — keep scope on the issue tracker)
+- [x] Issues opened: Claude Code test ([#1](https://github.com/v1rango/baton-skill/issues/1)), Codex CLI test ([#2](https://github.com/v1rango/baton-skill/issues/2)), README translations ([#4](https://github.com/v1rango/baton-skill/issues/4)) as `good first issue`; CLI export ([#3](https://github.com/v1rango/baton-skill/issues/3)) as `enhancement` (dropped ntfy — keep scope on the issue tracker)
 
 ## Phase 4 — Launch & feedback (Day 5)
 
@@ -45,7 +45,7 @@ Goal: a portable, auditable handoff skill for coding agents — then, only if us
 
 ## Phase 5 — v0.2 CLI/MCP (only after validation)
 
-- [ ] `baton export` from local session files (OpenCode first, then Claude Code) for closed-session recovery
+- [ ] `baton export` from local session files (OpenCode first, then Claude Code) for closed-session recovery — issue [#3](https://github.com/v1rango/baton-skill/issues/3)
 - [ ] `baton status`, `baton validate`, `baton list` (multiple handoffs in `.baton/`)
 - [ ] Optional MCP tools: `write_handoff`, `read_handoff`
 - [ ] Only ship what users actually asked for

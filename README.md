@@ -87,7 +87,8 @@ Real create + fresh-session resume runs. Full logs, failures, and fixes: [docs/t
 | OpenCode | 2.2.7 | `opencode/deepseek-v4.1-flash-free` | `.opencode/skills/baton` | create, missing / stale / multiple handoffs, trigger phrases, secret redaction |
 | OpenCode | 2.2.7 | `opencode/big-pickle` | `.opencode/skills/baton` | resumed a handoff written by another model; verified, bumped, committed, tagged |
 | OpenCode (Claude Code–compatible path) | 2.2.7 | `opencode/deepseek-v4.1-flash-free` | `.claude/skills/baton` | skill loaded from `.claude/skills`, secret redaction |
-| Claude Code, Codex CLI, Cursor | — | — | — | not tested yet — see [open issues](https://github.com/v1rango/baton-skill/issues) |
+| Claude Code | — | — | `.claude/skills/baton` | not tested yet — [#1](https://github.com/v1rango/baton-skill/issues/1) |
+| Codex CLI | — | — | — | not tested yet — [#2](https://github.com/v1rango/baton-skill/issues/2) |
 
 Environment: Linux, Node 26.13.1, git 2.56.1, POSIX `sh`. The skill itself has no runtime dependencies.
 
