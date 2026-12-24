@@ -1,6 +1,6 @@
 ---
 name: baton
-description: Hand off work between coding-agent sessions, models, or tools (OpenCode, Claude Code, Codex, Cursor, etc.) by writing or resuming a compact, auditable HANDOFF.md. Use when the user says "handoff", "baton", "pass the baton", "continue in another tool or session", "resume from handoff", is switching agents or models, or is approaching a context limit.
+description: Hand off work between coding-agent sessions, models, or tools (OpenCode, Claude Code, Codex, Cursor, etc.) by writing or resuming a compact, auditable HANDOFF.md. Load this skill when the user mentions handoff, HANDOFF.md, baton, switching agents or models, continuing in another tool or session, resuming or picking up prior work, or approaching a context limit.
 license: MIT
 metadata:
   version: "0.1.0"
@@ -35,7 +35,7 @@ If the intent is ambiguous, ask one short question before writing or acting.
    - **Unverified** = claimed but not checked; say so.
    - Anything unclear goes under **Open questions**.
 6. Never include secrets, tokens, passwords, private keys, or `.env` values. Redact them as `<redacted>`.
-7. Write `HANDOFF.md` in the project root. If one already exists and the user asked for a fresh handoff, confirm before overwriting; if the user asked to update, edit in place instead.
+7. Write `HANDOFF.md` in the project root. If one already exists and the user asked for a fresh handoff, confirm before overwriting; if the user asked to update, edit in place instead. Leave `HANDOFF.md` unstaged; do not commit it unless the user asks.
 8. Validate the file: run `sh scripts/validate.sh <path-to-HANDOFF.md>` (script path relative to this skill, file path relative to the project) and fix any failure.
 9. Reply to the user with:
    - the path to `HANDOFF.md`,
@@ -69,6 +69,8 @@ If the intent is ambiguous, ask one short question before writing or acting.
 
 - If there is no meaningful prior work, say so instead of writing an empty or invented handoff.
 - Prefer "None" and short honest entries over filler.
+- Write for the next session, not about the handoff: **Goal** describes the task, and **Constraints** are rules the next session must respect — not a recap of what this session was told.
+- The next agent may not have this skill loaded. `HANDOFF.md` must make sense on its own.
 - The resume prompt must be concrete enough to copy-paste into a new session.
 
 Bad handoffs look like: "Fixed some bugs. Tests pass. Continue the task." If a draft reads like that, rewrite it with paths, commands, and verified results.

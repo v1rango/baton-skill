@@ -1,6 +1,6 @@
 # HANDOFF — invoice-cli — 2026-12-25 16:40
 
-> Next session: read this file completely before touching the repo. Verify claims before trusting them.
+> Next session: read this file completely before touching the repo. Verify every claim against the repo, then start with Next steps item 1. If the Baton skill is available, load it first.
 
 ## Goal
 Fix `invoice-cli export --csv` crashing on invoices with no line items, and ship v0.3.1.

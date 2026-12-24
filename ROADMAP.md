@@ -12,11 +12,12 @@ Goal: a portable, auditable handoff skill for coding agents — then, only if us
 
 ## Phase 1 — Real OpenCode test (Day 1–2)
 
-- [ ] Install into a scratch repo at `.opencode/skills/baton`
-- [ ] Run a real mid-task session, ask for a handoff, inspect `HANDOFF.md`
-- [ ] Start a brand-new OpenCode session in the same repo, resume from handoff
-- [ ] Fix every failure mode observed (vague next steps, invented "verified", missed section, wrong root)
-- [ ] Acceptance: the new session continues from Next step 1 without asking what happened; file ≤ 120 lines; all 10 sections pass the validator
+- [x] Install into a scratch repo at `.opencode/skills/baton`
+- [x] Run a real mid-task session, ask for a handoff, inspect `HANDOFF.md`
+- [x] Start a brand-new OpenCode session in the same repo, resume from handoff (different model)
+- [x] Fix every failure mode observed — see [docs/test-log.md](docs/test-log.md)
+- [x] Acceptance: the new session continues from the handoff and finishes the release steps without asking what happened; file 44 lines; all 10 sections pass the validator
+- [ ] Trigger re-test: does "continue where we left off" load the skill with the stronger description?
 
 ## Phase 2 — Cross-tool & edge cases (Day 3)
 

@@ -1,6 +1,6 @@
 # HANDOFF — <project name> — <YYYY-MM-DD HH:MM>
 
-> Next session: read this file completely before touching the repo. Verify claims before trusting them.
+> Next session: read this file completely before touching the repo. Verify every claim against the repo, then start with Next steps item 1. If the Baton skill is available, load it first.
 
 ## Goal
 <What we are trying to achieve and why, in 1–2 sentences.>
