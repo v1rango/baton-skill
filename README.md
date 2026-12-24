@@ -2,7 +2,11 @@
 
 > A tiny, dependency-free **Agent Skill** that writes and resumes `HANDOFF.md` files so a new session, model, or tool can continue work without starting from zero.
 
-**Status:** `v0.1.0-dev` — tested end-to-end on OpenCode 2.2.7: create/resume across two models, `.opencode/skills` and `.claude/skills` paths, and edge cases (missing/stale/multiple handoffs, secret redaction, trigger phrases). A real Claude Code or Codex run is still pending. See [docs/test-log.md](docs/test-log.md).
+![Demo: session 1 writes HANDOFF.md, a fresh session on a different model resumes and finishes the release](assets/demo.gif)
+
+*31s abridged replay of a real test run (OpenCode 2.2.7, `deepseek-v4.1-flash-free` → `big-pickle`). Full logs: [docs/test-log.md](docs/test-log.md).*
+
+**Status:** `v0.1.0` ([release](https://github.com/v1rango/baton-skill/releases/tag/v0.1.0)) — tested end-to-end on OpenCode 2.2.7: create/resume across two models, `.opencode/skills` and `.claude/skills` paths, and edge cases (missing/stale/multiple handoffs, secret redaction, trigger phrases). A real Claude Code or Codex run is still pending — see [issues](https://github.com/v1rango/baton-skill/issues). See [docs/test-log.md](docs/test-log.md).
 
 ## The problem
 
@@ -64,12 +68,28 @@ Resume from handoff.
 | `references/EXAMPLES.md` | Good vs. bad entries |
 | `scripts/validate.sh` | Checks required sections, line count, and obvious secrets |
 | `demo/HANDOFF.md` | A realistic filled sample |
+| `assets/demo.gif` | 31s demo of a real create → resume run |
+| `docs/test-log.md` | Live test runs, failures found, and fixes |
+| `CHANGELOG.md` | Release history |
 
 Validate any handoff:
 
 ```bash
 sh scripts/validate.sh demo/HANDOFF.md
 ```
+
+## Tested with
+
+Real create + fresh-session resume runs. Full logs, failures, and fixes: [docs/test-log.md](docs/test-log.md).
+
+| Tool | Version | Model | Skill path | Verified |
+|---|---|---|---|---|
+| OpenCode | 2.2.7 | `opencode/deepseek-v4.1-flash-free` | `.opencode/skills/baton` | create, missing / stale / multiple handoffs, trigger phrases, secret redaction |
+| OpenCode | 2.2.7 | `opencode/big-pickle` | `.opencode/skills/baton` | resumed a handoff written by another model; verified, bumped, committed, tagged |
+| OpenCode (Claude Code–compatible path) | 2.2.7 | `opencode/deepseek-v4.1-flash-free` | `.claude/skills/baton` | skill loaded from `.claude/skills`, secret redaction |
+| Claude Code, Codex CLI, Cursor | — | — | — | not tested yet — see [open issues](https://github.com/v1rango/baton-skill/issues) |
+
+Environment: Linux, Node 26.13.1, git 2.56.1, POSIX `sh`. The skill itself has no runtime dependencies.
 
 ## Design principles
 

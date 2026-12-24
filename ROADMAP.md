@@ -27,13 +27,13 @@ Goal: a portable, auditable handoff skill for coding agents — then, only if us
 - [x] Add `bad handoff` counter-example in docs from a real failure — `references/EXAMPLES.md` (Constraints recap + project-scope leak)
 - [x] Confirm SKILL.md description triggers correctly for "handoff", "baton", "resume", "continue in another tool"
 
-## Phase 3 — Release v0.1.0 (Day 4)
+## Phase 3 — Release v0.1.0 (Day 4) — shipped 2026-12-25
 
-- [ ] `git commit`, create GitHub repo `baton-skill` via `gh`, push
-- [ ] 30–45s demo GIF at top of README (OpenCode → handoff → new session resume)
-- [ ] README "tested with" table with real versions
-- [ ] Tag `v0.1.0` + GitHub Release notes
-- [ ] `good first issue` labels: CLI export, Claude Code test, Codex test, translations, ntfy? (no — keep scope)
+- [x] `git commit`, create GitHub repo `baton-skill` via `gh`, push
+- [x] 30–45s demo GIF at top of README (OpenCode → handoff → new session resume) — `assets/demo.gif` (31s, abridged replay of the real test run)
+- [x] README "tested with" table with real versions
+- [x] Tag `v0.1.0` + GitHub Release notes — https://github.com/v1rango/baton-skill/releases/tag/v0.1.0
+- [x] `good first issue` labels: CLI export, Claude Code test, Codex test, translations (dropped ntfy — keep scope on the issue tracker)
 
 ## Phase 4 — Launch & feedback (Day 5)
 
