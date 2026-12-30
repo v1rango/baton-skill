@@ -3,7 +3,7 @@ name: baton
 description: Hand off work between coding-agent sessions, models, or tools (OpenCode, Claude Code, Codex, Cursor, etc.) by writing or resuming a compact, auditable HANDOFF.md. Load this skill when the user mentions handoff, HANDOFF.md, baton, switching agents or models, continuing in another tool or session, resuming or picking up prior work, or approaching a context limit.
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # Baton — hand off work between coding agents
